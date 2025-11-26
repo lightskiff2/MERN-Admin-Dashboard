@@ -13,6 +13,7 @@ const bodyParser = require('body-parser');
 const postRoute = require('./routes/post');
 const authRoute = require('./routes/auth');
 const userRoute = require('./routes/user');
+const feedbackRoute = require('./routes/feedback');
 
 const docsRoute = require('./routes/docs');
 const connectDB = require('./config/db');
@@ -40,6 +41,7 @@ app.use('/api/auth', authRoute);
 app.use('/api/user', userRoute);
 app.use('/api/v1', docsRoute);
 app.use('/api/post', postRoute);
+app.use('/api/feedback', feedbackRoute);
 // Serve static assets if in production
 if (process.env.NODE_ENV === 'production') {
   // Set static folder
