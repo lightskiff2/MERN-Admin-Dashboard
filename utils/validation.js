@@ -76,6 +76,29 @@ const passwordChangeValidation = (data) => {
   return schema.validate(data);
 };
 
+// Feedback validation
+const feedbackValidation = (data) => {
+  const schema = Joi.object({
+    title: Joi.string().min(3).required(),
+    content: Joi.string().min(10).required(),
+    status: Joi.string().valid('pending', 'resolved')
+  });
+
+  return schema.validate(data);
+};
+
+// Feedback edit validation
+const feedbackEditValidation = (data) => {
+  const schema = Joi.object({
+    title: Joi.string().min(3).required(),
+    content: Joi.string().min(10).required(),
+    status: Joi.string().valid('pending', 'resolved').required(),
+    _id: Joi.string().required()
+  });
+
+  return schema.validate(data);
+};
+
 module.exports = {
   loginValidation,
   registerValidation,
@@ -83,5 +106,7 @@ module.exports = {
   ensureEmailValidation,
   passwordResetValidation,
   passwordChangeValidation,
-  userEditValidation
+  userEditValidation,
+  feedbackValidation,
+  feedbackEditValidation
 };

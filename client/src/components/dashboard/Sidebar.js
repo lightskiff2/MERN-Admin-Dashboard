@@ -1,6 +1,6 @@
 import React from 'react';
 import { Layout, Menu, Typography } from 'antd';
-import { UserOutlined, HomeOutlined, SettingOutlined } from '@ant-design/icons';
+import { UserOutlined, HomeOutlined, SettingOutlined, FileTextOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import SidebarStyled from './SidebarStyled';
 
@@ -40,7 +40,12 @@ function Sidebar({ collapsed, index, loggedInUserId }) {
               Users
             </Link>
           </Menu.Item>
-          <Menu.Item key="3" icon={<SettingOutlined />}>
+          <Menu.Item key="3" icon={<FileTextOutlined />}>
+            <Link className="text-white" to="/dashboard/feedbacks">
+              Customer Feedback
+            </Link>
+          </Menu.Item>
+          <Menu.Item key="4" icon={<SettingOutlined />}>
             <Link to={`/dashboard/user/${loggedInUserId}`}></Link>
             Account Settings
           </Menu.Item>
